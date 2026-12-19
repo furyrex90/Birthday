@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Birthday Wishes - Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font:400 16px/1.6 'Poppins',sans-serif;color:#5b4a58;background:radial-gradient(60% 40% at 20% 10%,#F8DDE5,transparent),radial-gradient(50% 40% at 90% 80%,#E6DDF5,transparent),#FFFCF5;min-height:100vh;padding:28px 16px}
+main{max-width:640px;margin:auto}h1{font:800 1.8rem 'Nunito',sans-serif;color:#6a4a63;text-align:center;margin-bottom:18px}
+.box{background:#ffffffe0;border:3px solid #E6DDF5;border-radius:30px 24px 32px 26px;padding:22px 18px;box-shadow:0 10px 26px #b58aa02e}
+label{display:block;font-weight:500;font-size:.85rem;margin:10px 0 4px}input{width:100%;font:inherit;padding:12px 16px;border:2px solid #F8DDE5;border-radius:20px;background:#FFFCF5}
+button{font:500 .95rem 'Poppins',sans-serif;min-height:46px;padding:10px 22px;border:0;border-radius:36px;background:linear-gradient(135deg,#DFA9BC,#c9b5e6);color:#fff;cursor:pointer}button.alt{background:#E6DDF5;color:#6a4a63}
+#err{color:#b4476b;font-weight:500;margin-top:10px;min-height:1.4em}.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:14px}
+.w{background:#fff;border:2px solid #F8DDE5;border-radius:22px;padding:14px 16px;margin-bottom:12px}.w b{font:800 1.05rem 'Nunito',sans-serif;color:#6a4a63}.w small{display:block;color:#a07f96;font-size:.78rem}.w p{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+#app{display:none}
+</style></head><body><main>
+<h1>Ashvika's Birthday Wishes</h1>
+<div class="box" id="login"><form id="lf"><label for="em">Email</label><input id="em" type="email" value="furyrex90@gmail.com" autocomplete="username" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required><p id="err" role="alert"></p><button style="width:100%;margin-top:8px">Log in</button></form></div>
+<div id="app"><div class="bar"><b id="cnt"></b><span><button class="alt" id="rf">Refresh</button> <button class="alt" id="csv">Download CSV</button> <button class="alt" id="lo">Log out</button></span></div><div id="list"></div></div>
+</main>
+<script>
+/* paste the SAME values as in index.html (anon key only, never service_role) */
+const SUPABASE_URL="";
+const SUPABASE_ANON_KEY="";
+const $=s=>document.querySelector(s);let tok="",rows=[];
+const H=()=>({apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+(tok||SUPABASE_ANON_KEY),'Content-Type':'application/json'});
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';
+ if(!SUPABASE_URL||!SUPABASE_ANON_KEY){$('#err').textContent='Add the Supabase URL and anon key inside admin.html first.';return}
+ try{const r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:H(),body:JSON.stringify({email:$('#em').value.trim(),password:$('#pw').value})});
+  const d=await r.json();if(!r.ok||!d.access_token)throw 0;tok=d.access_token;$('#pw').value='';$('#login').style.display='none';$('#app').style.display='block';load()}
+ catch(_){$('#err').textContent='Login failed. Check the email and password.'}});
+async function load(){$('#cnt').textContent='Loading...';
+ try{const r=await fetch(SUPABASE_URL+'/rest/v1/birthday_wishes?select=guest_name,message,created_at&order=created_at.desc',{headers:H()});if(!r.ok)throw 0;rows=await r.json();draw()}
+ catch(_){$('#cnt').textContent='Could not load wishes (check the SQL step and that you are the admin).'}}
+function draw(){$('#cnt').textContent=rows.length+(rows.length===1?' wish':' wishes');const L=$('#list');L.textContent='';
+ rows.forEach(x=>{const w=document.createElement('div');w.className='w';const b=document.createElement('b'),s=document.createElement('small'),p=document.createElement('p');
+  b.textContent=x.guest_name;s.textContent=new Date(x.created_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});p.textContent=x.message;w.append(b,s,p);L.append(w)})}
+$('#rf').onclick=load;
+$('#lo').onclick=()=>{tok="";rows=[];$('#app').style.display='none';$('#login').style.display='block'};
+$('#csv').onclick=()=>{const q=v=>'"'+String(v).replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"';
+ const t=['Name,Message,Date'].concat(rows.map(x=>[q(x.guest_name),q(x.message),q(x.created_at)].join(','))).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='birthday-wishes.csv';a.click()};
+</script></body></html>
