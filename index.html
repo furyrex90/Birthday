@@ -1,22 +1,12 @@
-<!-- 
-Online HTML, CSS and JavaScript editor to run code online.
--->
 <!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="style.css" />
-  <title>Browse<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You're Invited! Ashvika Turns FIVE!</title>
-<meta name="description" content="A Magical Butterfly Birthday Celebration. Sunday, 7th February 2027, 11:00 AM, Smart Connect, Newtown.">
+<meta name="description" content="A Magical World of Butterflies Celebrating Princess’s Birthday. Sunday, 7th February 2027, 11:00 AM, Smart Connect, Newtown.">
 <meta property="og:title" content="You're Invited! Ashvika Turns FIVE!">
-<meta property="og:description" content="A Magical Butterfly Birthday Celebration - 7th February 2027">
+<meta property="og:description" content="A Magical World of Butterflies Celebrating Princess’s Birthday - 7th February 2027">
 <meta property="og:type" content="website">
 <meta property="og:image" content="photo1.jpg"><!-- after hosting, change to the full https:// address of og.jpg or photo1.jpg -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,8 +154,7 @@ footer p{font:600 1.05rem var(--q);margin:.3rem}footer .nm{font-size:clamp(2.4re
   <span class="bfl sway" style="right:-6px;top:38%;color:#9b84c9;width:38px"><svg><use href="#b"/></svg></span>
   <span class="bfl sway" style="left:14px;bottom:2px;color:#7fb0d6;width:34px"><svg><use href="#b"/></svg></span>
  </div>
- <p class="sub rv" style="margin:12px 0 0">A Magical Butterfly Birthday Celebration</p>
- <p class="meta rv">7th February 2027 | Sunday<br>11:00 AM</p>
+ <p class="sub rv" style="margin:12px 0 26px;line-height:1.5">A Magical World of Butterflies<br>Celebrating Princess’s Birthday</p>
  <a class="btn rv" href="#star">Explore the Celebration</a>
  <span class="scr" aria-hidden="true"></span>
 </section>
@@ -311,7 +300,7 @@ function tick(){let s=Math.floor((T-Date.now())/1e3);if(s<=0){$('#cd').style.dis
  $('#dd').textContent=Math.floor(s/86400);$('#hh').textContent=Math.floor(s%86400/3600);$('#mm').textContent=Math.floor(s%3600/60);$('#ss').textContent=s%60}
 tick();setInterval(tick,1000);
 /* calendar */
-$('#ics').addEventListener('click',()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ashvika Birthday//EN','BEGIN:VEVENT','UID:ashvika-5th-birthday-20270207@invite','DTSTAMP:20261218T000000Z','DTSTART:20270207T053000Z','SUMMARY:Ashvika\'s 5th Birthday Celebration','LOCATION:Smart Connect\\, Newtown','DESCRIPTION:A Magical Butterfly Birthday Celebration. Directions: https://maps.app.goo.gl/khzyHpkdRWpkBdVEA','END:VEVENT','END:VCALENDAR'].join('\r\n');
+$('#ics').addEventListener('click',()=>{const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ashvika Birthday//EN','BEGIN:VEVENT','UID:ashvika-5th-birthday-20270207@invite','DTSTAMP:20261218T000000Z','DTSTART:20270207T053000Z','SUMMARY:Ashvika\'s 5th Birthday Celebration','LOCATION:Smart Connect\\, Newtown','DESCRIPTION:A Magical World of Butterflies Celebrating Princess’s Birthday. Directions: https://maps.app.goo.gl/khzyHpkdRWpkBdVEA','END:VEVENT','END:VCALENDAR'].join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='ashvika-birthday.ics';document.body.appendChild(a);a.click();a.remove()});
 /* cake */
 $('#cake').addEventListener('click',e=>{$('#cake').classList.add('lit');$('#wm').classList.add('on');const[x,y]=center($('#cake'));burst(x,y-30,9)});
@@ -328,7 +317,4 @@ fm.addEventListener('submit',async e=>{e.preventDefault();st.className='';
  catch(_){st.className='err';st.textContent='Your wish could not be sent. Please check your connection and try again.';sb.disabled=false;sb.textContent='Send Birthday Wish'}});
 </script>
 </body>
-</html>
-r</title>
-</head>
 </html>
